@@ -98,10 +98,41 @@
         const title = $('.entry-title',entry).textContent;
         $('#tech-title').textContent = title;
         $('#tech-index').textContent = 'Техника движения / ' + $('.ex-num',entry).textContent;
-        $('#tech-img').setAttribute('src',img.getAttribute('src'));
         $('#tech-meta').textContent = $('.entry-meta',entry).textContent.replace('/',' · ');
         const content = $('.tech-source',entry);
-        $('#tech-copy').replaceChildren(...[...content.children].map(node => node.cloneNode(true)));
+        const media = $('.entry-specimen',content);
+        const frameList = $('#tech-frames'), toggle = $('.specimen-switch',modEl);
+        const frames = media ? $$('.specimen-frame',media).map(node => node.cloneNode(true)) : [];
+        if (!frames.length) {
+          const figure = document.createElement('figure');
+          figure.className = 'specimen-frame specimen-fallback';
+          figure.append(img.cloneNode(true));
+          frames.push(figure);
+        }
+        const labels = frames.map(frame => $('figcaption',frame)?.textContent || 'Схема движения');
+        frames.forEach((frame,i) => {
+          const picture = $('img',frame);
+          picture.removeAttribute('loading');
+          picture.alt = title + ': ' + labels[i].toLowerCase();
+          frame.toggleAttribute('data-phase-current',i === 0);
+        });
+        frameList.replaceChildren(...frames);
+        toggle.replaceChildren();
+        const buttons = frames.length > 1 ? labels.map((label,i) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = label;
+          button.setAttribute('aria-pressed',String(i === 0));
+          button.addEventListener('click',() => {
+            frames.forEach((frame,j) => frame.toggleAttribute('data-phase-current',j === i));
+            buttons.forEach((control,j) => control.setAttribute('aria-pressed',String(j === i)));
+          });
+          return button;
+        }) : [];
+        toggle.replaceChildren(...buttons);
+        const attribution = media && $('.repdb-credit',media)?.cloneNode(true);
+        $('#tech-credit').replaceChildren(...(attribution ? [attribution] : []));
+        $('#tech-copy').replaceChildren(...[...content.children].filter(node => node !== media).map(node => node.cloneNode(true)));
         modal.show(trigger);
       };
       entries.forEach(e => {
