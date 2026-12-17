@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#f5f4ed"><meta name="description" content="Поиск и фильтры по инвентарю и группе мышц. Откройте упражнение и прочитайте технику по шагам.">
+ <title>Каталог упражнений | FitZone</title>
+ <link rel="icon" type="image/svg+xml" href="assets/art/mark.svg">
+ <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css"><link rel="stylesheet" href="css/style.css">
+ <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script><script src="js/main.js" defer></script>
+</head><body class="page-exercises" id="top">
+<a class="skip" href="#main">Перейти к содержимому</a><svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4h6c1.4 0 2.3.4 3 1.1C12.7 4.4 13.6 4 15 4h6v15h-6c-1.4 0-2.3.4-3 1.1C11.3 19.4 10.4 19 9 19H3z M12 6v13"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M3 6h.1M3 12h.1M3 18h.1"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.6"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6 M7 16H4V9h16v7h-3 M7 14h10v7H7z M17 11h.1"/></symbol><symbol id="i-ring" viewBox="0 0 24 24"><path d="M5.5 7.5A8 8 0 1 1 4.1 14M4 4v5h5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></symbol><symbol id="i-muscle" viewBox="0 0 24 24"><path d="M3 10v4 M6 7.5v9 M18 7.5v9 M21 10v4 M6 12h12"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 7h18M3 16h18"/><circle cx="8" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="16" r="2" fill="currentColor"/></symbol></svg>
+<header class="site-head"><div class="shell">
+<nav class="navbar navbar-expand-md upper-nav" aria-label="Основная навигация">
+ <a class="brand" href="index.html" aria-label="FitZone: главная"><svg class="brand-mark" viewBox="0 0 47 33" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 31 17 2h7L7 31zM12 31 29 2h7L19 31zM24 31 41 2h6L31 31z"/></svg><span>FitZone</span></a>
+ <button class="menu-toggle js-only" type="button" aria-expanded="false" aria-controls="site-nav"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><span>Меню</span></button>
+ <div class="collapse navbar-collapse" id="site-nav"><ul class="nav-links"><li><a href="index.html">Главная</a></li><li><a href="exercises.html" aria-current="page">Упражнения</a></li><li><a href="programs.html">Программы</a></li></ul></div>
+ <span class="edition"><span class="reg-mark" aria-hidden="true"></span>Учебное издание</span>
+</nav></div></header><main id="main"><div class="inside-head shell"><div class="inside-info"><div class="eyebrow">Указатель движений</div><h1>Упражнения</h1><p>Выберите упражнение и откройте разбор: исходное положение, движение и контрольная точка.</p></div><div class="inside-plate" aria-hidden="true"><div class="register-shape"><svg class="brand-mark" viewBox="0 0 47 33" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 31 17 2h7L7 31zM12 31 29 2h7L19 31zM24 31 41 2h6L31 31z"/></svg></div><span><span class="sheet-number"><b>02</b><span>/</span>03</span> · ЛИСТ АТЛАСА</span></div></div>
+ <section class="catalog shell" aria-label="Указатель упражнений">
+ <form class="filters js-only" id="filters" role="search" aria-label="Поиск по каталогу">
+ <div class="filter-title"><h2>Подбор</h2><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-filter"/></svg></div>
+ <label for="q">Название или ключевое слово</label><div class="search-wrap"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><input id="q" type="search" class="form-control" placeholder="Например, присед" autocomplete="off"></div>
+ <label for="gear">Инвентарь</label><select id="gear" class="form-select"><option value="">Любой</option><option value="body">Без инвентаря</option><option value="dumbbells">Гантели</option><option value="band">Резинка</option></select>
+ <label for="group">Группа мышц</label><select id="group" class="form-select"><option value="">Все группы</option><option value="Грудь">Грудь</option><option value="Корпус">Корпус</option><option value="Ноги">Ноги</option><option value="Плечи">Плечи</option><option value="Спина">Спина</option><option value="Ягодицы">Ягодицы</option></select>
+ <button class="plain-reset" id="clear" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-ring"/></svg>Сбросить фильтры</button></form>
+ <div class="directory"><div class="list-caption"><h2>Список упражнений</h2><span id="results-count" role="status" aria-live="polite">Найдено: 9 из 9</span></div>
+ <details class="entry" id="ex-squat" data-gear="body" data-group="Ноги" data-search="Приседание присед приседания квадрицепс бедра бёдра Ноги Без инвентаря">
+ <summary class="entry-open" aria-label="Приседание: открыть технику">
+  <span class="ex-num">01</span><span class="thumb"><img src="assets/art/squat.svg" width="240" height="147" alt=""></span>
+  <span class="entry-name"><span class="entry-title">Приседание</span><span class="entry-meta">Ноги<span aria-hidden="true">/</span>Без инвентаря</span></span>
+  <span class="open-sign" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span>
+ </summary>
+ <div class="tech-source"><p class="tech-lede">Согните колени и тазобедренные суставы, не отрывая стоп от пола.</p><h3>Техника по шагам</h3><ol class="steps"><li>Встаньте, расставив стопы примерно на ширину плеч. Носки можно немного развернуть.</li><li>Сгибайте колени и отводите таз назад. Опускайтесь до удобной глубины; колени следуют за носками.</li><li>Оттолкнитесь всей стопой и выпрямитесь. Не заваливайтесь на носки.</li></ol>
+ <div class="tech-note"><strong>Контрольная точка</strong><p>Вся стопа остаётся на полу. Если пятки отрываются, уменьшите глубину.</p></div></div>
+ </details>
+<details class="entry" id="ex-lunge" data-gear="body" data-group="Ноги" data-search="Выпад назад выпады бедра бёдра баланс Ноги Без инвентаря">
+ <summary class="entry-open" aria-label="Выпад назад: открыть технику">
+  <span class="ex-num">02</span><span class="thumb"><img src="assets/art/lunge.svg" width="240" height="147" alt=""></span>
+  <span class="entry-name"><span class="entry-title">Выпад назад</span><span class="entry-meta">Ноги<span aria-hidden="true">/</span>Без инвентаря</span></span>
+  <span class="open-sign" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span>
+ </summary>
+ <div class="tech-source"><p class="tech-lede">Сделайте шаг назад, сохранив опору на передней стопе.</p><h3>Техника по шагам</h3><ol class="steps"><li>Встаньте прямо. Поставьте стопы на две воображаемые параллельные линии.</li><li>Шагните одной ногой назад на носок и согните оба колена. Опускайтесь только до удобной глубины.</li><li>Оттолкнитесь передней ногой и вернитесь в стойку. Выполните движение другой ногой.</li></ol>
+ <div class="tech-note"><strong>Контрольная точка</strong><p>Переднее колено движется в направлении носка. Для устойчивости можно держаться за неподвижную опору.</p></div></div>
+ </details>
+<details class="entry" id="ex-bridge" data-gear="body" data-group="Ягодицы" data-search="Ягодичный мост мостик ягодичная ягодичные ягодиц лежа лёжа Ягодицы Без инвентаря">
+ <summary class="entry-open" aria-label="Ягодичный мост: открыть технику">
+  <span class="ex-num">03</span><span class="thumb"><img src="assets/art/bridge.svg" width="240" height="147" alt=""></span>
+  <span class="entry-name"><span class="entry-title">Ягодичный мост</span><span class="entry-meta">Ягодицы<span aria-hidden="true">/</span>Без инвентаря</span></span>
+  <span class="open-sign" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span>
+ </summary>
+ <div class="tech-source"><p class="tech-lede">Поднимите таз из положения лёжа, опираясь на обе стопы.</p><h3>Техника по шагам</h3><ol class="steps"><li>Лягте на спину, согните колени и поставьте стопы на пол. Руки вытяните вдоль туловища.</li><li>Надавите пятками на пол и плавно поднимите таз. Плечи и голова остаются на полу.</li><li>Остановитесь, когда плечи, таз и колени окажутся примерно на одной линии. Медленно опуститесь.</li></ol>
+ <div class="tech-note"><strong>Контрольная точка</strong><p>Не пытайтесь поднять таз выше за счёт прогиба в пояснице.</p></div></div>
+ </details>
+<details class="entry" id="ex-plank" data-gear="body" data-group="Корпус" data-search="Планка на предплечьях пресс живот корпус предплечья статическая Корпус Без инвентаря">
+ <summary class="entry-open" aria-label="Планка на предплечьях: открыть технику">
+  <span class="ex-num">04</span><span class="thumb"><img src="assets/art/plank.svg" width="240" height="147" alt=""></span>
+  <span class="entry-name"><span class="entry-title">Планка на предплечьях</span><span class="entry-meta">Корпус<span aria-hidden="true">/</span>Без инвентаря</span></span>
+  <span class="open-sign" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span>
+ </summary>
+ <div class="tech-source"><p class="tech-lede">Удерживайте корпус над полом с опорой на предплечья и носки.</p><h3>Техника по шагам</h3><ol class="steps"><li>Поставьте локти под плечами, предплечья положите на пол. Сначала оставьте колени на полу.</li><li>Выпрямите ноги и упритесь носками. Представьте одну линию от затылка до пяток.</li><li>Дышите ровно. Чтобы закончить, сначала опустите колени, затем расслабьте корпус.</li></ol>
+ <div class="tech-note"><strong>Контрольная точка</strong><p>Если таз начинает провисать, закончите подход или оставьте колени на полу.</p></div></div>
+ </details>
+<details class="entry" id="ex-run" data-gear="body" data-group="Ноги" data-search="Бег на месте беговой шаг разминка кардио Ноги Без инвентаря">
+ <summary class="entry-open" aria-label="Бег на месте: открыть технику">
+  <span class="ex-num">05</span><span class="thumb"><img src="assets/art/run.svg" width="240" height="147" alt=""></span>
+  <span class="entry-name"><span class="entry-title">Бег на месте</span><span class="entry-meta">Ноги<span aria-hidden="true">/</span>Без инвентаря</span></span>
+  <span class="open-sign" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span>
+ </summary>
+ <div class="tech-source"><p class="tech-lede">Поочерёдно меняйте опорную ногу, оставаясь на одном месте.</p><h3>Техника по шагам</h3><ol class="steps"><li>Начните с шага на месте. Слегка согните руки в локтях.</li><li>Плавно перейдите на лёгкий бег. Одновременно с правой ногой выносите вперёд левую руку, и наоборот.</li><li>Ставьте стопу под собой, сохраняйте удобный ритм. В конце снова перейдите на шаг.</li></ol>
+ <div class="tech-note"><strong>Контрольная точка</strong><p>Не обязательно высоко поднимать колени. Если некомфортно подпрыгивать, оставайтесь на шаге.</p></div></div>
+ </details>
+<details class="entry" id="ex-row" data-gear="dumbbells" data-group="Спина" data-search="Тяга гантели в наклоне тяга гантелей широчайшие наклон спина Спина Гантели">
+ <summary class="entry-open" aria-label="Тяга гантели в наклоне: открыть технику">
+  <span class="ex-num">06</span><span class="thumb"><img src="assets/art/row.svg" width="240" height="147" alt=""></span>
+  <span class="entry-name"><span class="entry-title">Тяга гантели в наклоне</span><span class="entry-meta">Спина<span aria-hidden="true">/</span>Гантели</span></span>
+  <span class="open-sign" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span>
+ </summary>
+ <div class="tech-source"><p class="tech-lede">В наклоне подтяните одну гантель к боковой поверхности таза.</p><h3>Техника по шагам</h3><ol class="steps"><li>Возьмите гантель в правую руку. Левую ногу поставьте немного вперёд, свободной рукой упритесь в левое бедро.</li><li>Отведите таз назад и наклоните корпус. Потяните правый локоть к тазу, не разворачивая грудную клетку.</li><li>Опустите гантель под контроль. Закончите повторения, затем поменяйте сторону.</li></ol>
+ <div class="tech-note"><strong>Контрольная точка</strong><p>Шея продолжает линию спины. Выберите вес, с которым не нужно дёргать корпусом.</p></div></div>
+ </details>
+<details class="entry" id="ex-press" data-gear="dumbbells" data-group="Грудь" data-search="Жим гантелей лёжа жим лежа грудные грудь гантели Грудь Гантели">
+ <summary class="entry-open" aria-label="Жим гантелей лёжа: открыть технику">
+  <span class="ex-num">07</span><span class="thumb"><img src="assets/art/press.svg" width="240" height="147" alt=""></span>
+  <span class="entry-name"><span class="entry-title">Жим гантелей лёжа</span><span class="entry-meta">Грудь<span aria-hidden="true">/</span>Гантели</span></span>
+  <span class="open-sign" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span>
+ </summary>
+ <div class="tech-source"><p class="tech-lede">Выжмите пару гантелей вверх из положения лёжа на полу.</p><h3>Техника по шагам</h3><ol class="steps"><li>Лягте на спину, согните колени. Держите гантели по бокам груди, предплечья направьте вверх.</li><li>Выжмите гантели над грудью. Кисти остаются над локтями, плечи не тянутся к ушам.</li><li>Согните руки и мягко коснитесь плечами пола. Не отбивайте локти от поверхности.</li></ol>
+ <div class="tech-note"><strong>Контрольная точка</strong><p>Плечи удерживайте под небольшим углом к корпусу, а не на одной линии с ушами.</p></div></div>
+ </details>
+<details class="entry" id="ex-pull" data-gear="band" data-group="Плечи" data-search="Разведение рук с резинкой разводка резина эспандер плечи лопатки Плечи Резинка">
+ <summary class="entry-open" aria-label="Разведение рук с резинкой: открыть технику">
+  <span class="ex-num">08</span><span class="thumb"><img src="assets/art/pull.svg" width="240" height="147" alt=""></span>
+  <span class="entry-name"><span class="entry-title">Разведение рук с резинкой</span><span class="entry-meta">Плечи<span aria-hidden="true">/</span>Резинка</span></span>
+  <span class="open-sign" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span>
+ </summary>
+ <div class="tech-source"><p class="tech-lede">Растяните длинную резинку перед грудью, разводя руки в стороны.</p><h3>Техника по шагам</h3><ol class="steps"><li>Возьмите длинную резинку двумя руками. Поднимите руки перед грудью и слегка согните локти.</li><li>Разведите руки в стороны, сохраняя корпус неподвижным. Остановитесь, пока плечи остаются опущенными.</li><li>Медленно верните руки вперёд, не отпуская резинку.</li></ol>
+ <div class="tech-note"><strong>Контрольная точка</strong><p>Подберите хват, при котором можно развести руки без рывка и прогиба в пояснице.</p></div></div>
+ </details>
+<details class="entry" id="ex-step" data-gear="band" data-group="Ягодицы" data-search="Приставной шаг с резинкой резина эспандер боковые шаги петля Ягодицы Резинка">
+ <summary class="entry-open" aria-label="Приставной шаг с резинкой: открыть технику">
+  <span class="ex-num">09</span><span class="thumb"><img src="assets/art/step.svg" width="240" height="147" alt=""></span>
+  <span class="entry-name"><span class="entry-title">Приставной шаг с резинкой</span><span class="entry-meta">Ягодицы<span aria-hidden="true">/</span>Резинка</span></span>
+  <span class="open-sign" aria-hidden="true"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span>
+ </summary>
+ <div class="tech-source"><p class="tech-lede">Перемещайтесь вбок небольшими шагами, сохраняя натяжение петли.</p><h3>Техника по шагам</h3><ol class="steps"><li>Наденьте замкнутую резинку на бёдра чуть выше коленей. Немного согните колени.</li><li>Сделайте небольшой шаг в сторону. Колени смотрят туда же, куда носки, таз остаётся на одном уровне.</li><li>Подведите вторую стопу, не снимая натяжение. Сделайте несколько шагов и смените направление.</li></ol>
+ <div class="tech-note"><strong>Контрольная точка</strong><p>Не сводите стопы вплотную между шагами: петля должна оставаться слегка натянутой.</p></div></div>
+ </details>
+ <div id="empty-result" class="empty" hidden><h3>Ничего не найдено</h3><p>Попробуйте часть названия или уберите ограничения по инвентарю и мышцам.</p><button type="button" class="btn btn-primary" id="empty-reset">Сбросить фильтры</button></div>
+ </div></section>
+ </main>
+ <div class="modal" tabindex="-1" aria-labelledby="tech-title" aria-hidden="true" id="tech-modal"><div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+ <div class="modal-header"><span class="eyebrow" id="tech-index">Техника движения</span><button type="button" class="close-tech" data-bs-dismiss="modal" aria-label="Закрыть разбор"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button></div>
+ <div class="modal-body"><h2 id="tech-title"></h2><div class="modal-layout"><div class="modal-specimen"><img id="tech-img" width="240" height="147" alt=""><p id="tech-meta"></p></div><div id="tech-copy"></div></div></div>
+ <div class="modal-footer"><button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Закрыть разбор</button></div>
+ </div></div></div><footer class="site-foot"><div class="shell"><div class="foot-top">
+ <div><a class="brand footer-brand" href="index.html" aria-label="FitZone: главная"><svg class="brand-mark" viewBox="0 0 47 33" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 31 17 2h7L7 31zM12 31 29 2h7L19 31zM24 31 41 2h6L31 31z"/></svg><span>FitZone</span></a>
+ <p>Атлас техники упражнений и готовых занятий.</p></div>
+ <nav aria-label="Навигация в подвале"><a href="index.html">Главная</a><a href="exercises.html" aria-current="page">Упражнения</a><a href="programs.html">Программы</a></nav>
+ <div class="foot-stamp" aria-hidden="true"><svg class="brand-mark" viewBox="0 0 47 33" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 31 17 2h7L7 31zM12 31 29 2h7L19 31zM24 31 41 2h6L31 31z"/></svg></div></div>
+ <div class="foot-base"><p>Учебный проект по веб-дизайну. Примеры занятий не заменяют личных рекомендаций.</p><a href="#top">Наверх</a></div>
+ </div></footer>
+</body></html>
